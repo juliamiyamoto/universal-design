@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me | Universal Design</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/dropdown.js" defer></script>
 </head>
 
 <body>
@@ -14,16 +15,25 @@
     <header class="site-header">
         <h1>Universal Design</h1>
 
-        <nav aria-label="Main">
-            <ul>
+        <nav aria-labelledby="nav-heading">
+            <h2 id="nav-heading" class="sr-only">Main Navigation</h2>
+            <ul class="nav-list">
                 <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="wiki.html">Semantic html5 Part 1</a></li>
-                <li><a href="semantic-advanced.html">Semantic html5 Part 2</a></li>
-                <li><a href="tables.html">Tables</a></li>
-                <li><a href="forms.html">Forms</a></li>
-                <li><a href="skip-nav-icons.html">Skip Nav &amp; Icons</a></li>
-                <li><a href="Tables-Forms-Tabbed-Browsing-and-Screen-Reading.html">Tables, Forms, Tabbed Browsing, and Screen Reading</a></li>
-                <li><a href="6-Accessible-CSS-Layout.html">6 Accessible CSS Layout</a></li>
+                <li class="dropdown">
+                    <!-- Disclosure button: JS toggles aria-expanded and the list's hidden attribute -->
+                    <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="assignments-menu">
+                        Assignments
+                        <span class="dropdown-arrow" aria-hidden="true"></span>
+                    </button>
+                    <ul id="assignments-menu" class="dropdown-menu">
+                        <li><a href="wiki.html">Semantic HTML5 Part 1</a></li>
+                        <li><a href="semantic-advanced.html">Semantic HTML5 Part 2</a></li>
+                        <li><a href="tables.html">Tables</a></li>
+                        <li><a href="forms.html">Forms</a></li>
+                        <li><a href="Tables-Forms-Tabbed-Browsing-and-Screen-Reading.html">Tables, Forms, Tabbed Browsing, and Screen Reading</a></li>
+                        <li><a href="6-Accessible-CSS-Layout.html">Accessible CSS Layout</a></li>
+                    </ul>
+                </li>
                 <li><a href="final-project/index.html">Final Project</a></li>
             </ul>
         </nav>
@@ -31,16 +41,26 @@
 
     <main id="main-content">
         <div class="content-wrapper">
-            <section aria-labelledby="about-heading">
-                <h2 id="about-heading">About Me</h2>
+            <section class="about" aria-labelledby="about-heading">
+                <div class="about-text">
+                    <h2 id="about-heading">About Me</h2>
 
-                <img src="homepage.jpeg" alt="Julia holding a fork and knife with Italian food in front of her." class="profile-photo center-image" width="360" height="480">
+                    <p>
+                        Hi, I'm Julia Miyamoto! I'm from Los Angeles, California, and I'm a senior at the
+                        University of Colorado Boulder studying Creative Technology and Design.
+                    </p>
+                    <p>
+                        A little about me: I love the ocean, traveling, and eating (and cooking!). When I'm not at
+                        work or school, you'll find me hanging out with friends, trying new restaurants, or off on
+                        a sidequest.
+                    </p>
+                    <p>
+                        I'm excited for this semester and looking forward to learning more about web design and
+                        accessibility!
+                    </p>
+                </div>
 
-                <p>
-                    Hi, I'm Julia Miyamoto! I am from Los Angeles, California and currently a senior in CTD. Little about me:
-                    I love the ocean, traveling, and eating (also cooking!). When I'm not at work or school, I enjoy hanging out with friends,
-                    going out to eat, and sidequesting. Excited for this semester and looking forward to learning more about web design and accessibility!
-                </p>
+                <img src="homepage.jpeg" alt="Julia holding a fork and knife with Italian food in front of her." class="profile-photo" width="360" height="480">
             </section>
         </div>
     </main>
