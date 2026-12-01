@@ -13,7 +13,7 @@ a:link {
   text-decoration: underline; 
 }
 
-/* 2. Force visited links to stay the exact same color */
+
 a:visited {
   color: #212A22; 
 }

@@ -49,7 +49,6 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Header bar: holds the site title and the nav */
 .site-header {
     background-color: rgb(228, 141, 194);
     color: #212A22;
@@ -65,13 +64,13 @@ a:focus-visible {
     margin: 0;
 }
 
-/* The header already supplies the pink bar and padding */
+
 .site-header nav {
     background: none;
     padding: 0;
 }
 
-/* ---------- Assignments dropdown ---------- */
+
 .nav-list {
     align-items: center;
 }
@@ -80,12 +79,12 @@ a:focus-visible {
     position: relative;
 }
 
-/* Button looks like the other nav links but is a real <button> */
+
 .dropdown-toggle {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 44px;              /* comfortable touch target */
+    min-height: 44px;             
     padding: 0 0.25rem;
     background: none;
     border: none;
@@ -104,7 +103,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Down arrow drawn with borders; flips up when open */
+
 .dropdown-arrow {
     width: 0.5rem;
     height: 0.5rem;
@@ -132,17 +131,16 @@ a:focus-visible {
     border: 2px solid #212A22;
     border-radius: 8px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    display: block;               /* stacks links vertically */
+    display: block;              
 }
 
-/* The hidden attribute must win over display: block above */
 .dropdown-menu[hidden] {
     display: none;
 }
 
 .dropdown-menu a {
     display: block;
-    padding: 0.65rem 1rem;        /* each link is 44px+ tall */
+    padding: 0.65rem 1rem;        
     color: #212A22;
 }
 
@@ -155,7 +153,7 @@ a:focus-visible {
     outline-color: #fff;
 }
 
-/* Small screens: the list opens in place and pushes content down */
+
 @media (max-width: 600px) {
     .dropdown-menu {
         position: static;
@@ -170,7 +168,7 @@ a:focus-visible {
     }
 }
 
-/* Skip link: hidden off-screen until it receives keyboard focus */
+
 .skip-link {
     position: absolute;
     left: 1rem;
@@ -190,7 +188,7 @@ main{
     padding: 45px;
 }
 
-/* Auto-centering wrapper */
+
 .content-wrapper {
     max-width: 60rem;
     margin: 0 auto;
@@ -202,9 +200,7 @@ main{
     border-radius: 8px;
 }
 
-/* ---------- About Me ----------
-   Phone: text, then photo, stacked.
-   Wider screens: text on the left, photo on the right. */
+
 .about {
     display: grid;
     gap: 2rem;
@@ -217,11 +213,11 @@ main{
 }
 
 .about p {
-    max-width: 65ch;              /* comfortable line length */
+    max-width: 65ch;              
     margin: 0 0 1em;
     font-size: 1.125rem;
-    line-height: 1.6;             /* WCAG 1.4.12 text spacing */
-    color: #212A22;               /* 14:1 contrast on white */
+    line-height: 1.6;             
+    color: #212A22;              
 }
 
 .about .about-intro {
@@ -263,7 +259,7 @@ main{
 #about {
     background-color: #d5d5d5;
 }
-/* Visually hidden, but still read by screen readers and HTML outliners */
+
 .sr-only {
     position: absolute;
     width: 1px;

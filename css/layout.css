@@ -1,18 +1,4 @@
-/* ==========================================================
-   Lab 6: Accessible CSS Layout
-   Mobile-first: the base styles are for phones. Media queries
-   at 600px (tablet) and 1024px (desktop) rearrange the grid.
-   ========================================================== */
 
-/* ---------- Color scheme ----------
-   Ocean palette (replace with / record your Adobe Color theme link here):
-   Navy  #0B3954 | Teal #087E8B | Foam #E3F2F1 | Sand #F5EBDD | Coral #B5452F | Ink #1D2B36
-
-   Contrast checked (WCAG AA needs 4.5:1 for normal text):
-   white on navy 12.2:1, ink on sand 12.3:1, ink on foam 12.6:1,
-   white on teal 4.8:1, coral on sand 4.6:1.
-   Teal text on sand fails (4.1:1), so teal is only used as a
-   background or border color. */
 :root {
     --navy: #0B3954;
     --teal: #087E8B;
@@ -40,7 +26,7 @@ body {
     background: var(--sand);
     color: var(--ink);
     font-family: var(--font-body);
-    font-size: 1.125rem;   /* 18px */
+    font-size: 1.125rem;   
     line-height: 1.6;
 }
 
@@ -64,13 +50,13 @@ a {
     text-underline-offset: 3px;
 }
 
-/* Clear focus indicator for keyboard users */
+
 a:focus-visible {
     outline: 3px solid var(--coral);
     outline-offset: 3px;
 }
 
-/* ---------- Skip link ---------- */
+
 .skip-link {
     position: absolute;
     left: 1rem;
@@ -86,11 +72,7 @@ a:focus-visible {
     top: 1rem;
 }
 
-/* ==========================================================
-   Grid layout (2D)
-   Mobile: a single column. The nav moves to the bottom of the
-   page (just above the footer) so it sits within thumb reach.
-   ========================================================== */
+
 .page {
     display: grid;
     grid-template-columns: 1fr;
@@ -102,7 +84,7 @@ a:focus-visible {
         "nav"
         "footer";
     gap: var(--gap);
-    max-width: 1200px;     /* auto-centering wrapper */
+    max-width: 1200px;     
     margin: 0 auto;
     padding: var(--gap);
 }
@@ -114,7 +96,7 @@ a:focus-visible {
 .aside-tips  { grid-area: tips; }
 .page-footer { grid-area: footer; }
 
-/* ---------- Header ---------- */
+
 .page-header {
     background: var(--navy);
     color: var(--white);
@@ -140,11 +122,7 @@ a:focus-visible {
     font-weight: 700;
 }
 
-/* ==========================================================
-   Nav (1D flexbox)
-   Mobile: vertical stack with large, full-width tap targets
-   so the links are easy to reach and press with a thumb.
-   ========================================================== */
+
 .page-nav ul {
     list-style: none;
     margin: 0;
@@ -157,7 +135,7 @@ a:focus-visible {
 .page-nav a {
     display: flex;
     align-items: center;
-    min-height: 48px;          /* comfortable touch target */
+    min-height: 48px;         
     padding: 0.75rem 1rem;
     background: var(--teal);
     color: var(--white);
@@ -177,7 +155,7 @@ a:focus-visible {
     text-decoration: underline;
 }
 
-/* ---------- Main ---------- */
+
 .page-main,
 .aside-facts,
 .aside-tips {
@@ -206,7 +184,7 @@ figcaption {
     font-style: italic;
 }
 
-/* ---------- Asides ---------- */
+
 .aside-facts {
     background: var(--foam);
     border-top: 6px solid var(--teal);
@@ -253,7 +231,7 @@ dd {
     margin-top: 0.75rem;
 }
 
-/* ---------- Footer ---------- */
+
 .page-footer {
     background: var(--navy);
     color: var(--white);
@@ -274,11 +252,7 @@ dd {
     outline-color: var(--white);
 }
 
-/* ==========================================================
-   Tablet: 600px and up
-   Main spans the full width; the two asides sit side by side
-   underneath it. The nav switches to a horizontal row.
-   ========================================================== */
+
 @media (min-width: 600px) {
     .page {
         grid-template-columns: 1fr 1fr;
@@ -303,10 +277,7 @@ dd {
     }
 }
 
-/* ==========================================================
-   Desktop: 1024px and up
-   Three columns: facts | main | tips.
-   ========================================================== */
+
 @media (min-width: 1024px) {
     .page {
         grid-template-columns: 1fr 2.5fr 1fr;
