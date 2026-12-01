@@ -9,6 +9,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header>
         <h1 class="site-title">Everybody In</h1>
         <nav aria-labelledby="nav-heading">
@@ -22,10 +24,90 @@
         </nav>
     </header>
 
-    <main>
-        <h2>How</h2>
-        
+    <div class="page-layout">
+        <nav class="toc" aria-labelledby="toc-heading">
+            <h2 id="toc-heading">On This Page</h2>
+            <ul>
+                <li><a href="#design-foundations">Design foundations</a></li>
+                <li><a href="#semantic-html">Semantic HTML</a></li>
+                <li><a href="#accessible-css">Accessible CSS</a></li>
+                <li><a href="#mobile-accessibility">Mobile accessibility</a></li>
+                <li><a href="#testing-and-evaluation">Testing and evaluation</a></li>
+                <li><a href="#testing-checklist">A testing checklist</a></li>
+            </ul>
+        </nav>
+
+    <main id="main-content">
+        <h2>How: Building accessible sites</h2>
+        <p class="lede">What design and code practices make a site accessible?</p>
+
+        <section aria-labelledby="design-foundations">
+            <h3 id="design-foundations">Design foundations</h3>
+            <ul>
+                <li><strong>Norman&rsquo;s design concepts:</strong> In <cite>The Design of Everyday Things</cite>, Don Norman describes what makes things easy to use: affordances (what something lets you do), signifiers (clues that show how to use it), mapping (controls that match their effect), feedback (a response when you act), constraints (limits that prevent mistakes) and conceptual models (how people picture the way something works).</li>
+                <li><strong>Norman on the web:</strong> A button that looks pressable is a signifier, an underlined link shows it can be clicked, and a form field that turns red when something is wrong gives feedback.</li>
+                <li><strong>Page design:</strong> Clear layout, balanced composition, strong color contrast and readable typography help everyone find and understand content.</li>
+                <li><strong>Information architecture:</strong> Organizing content into logical groups, with simple navigation and clear labels, helps people find what they need without getting lost.</li>
+                <li><strong>Interaction design tools:</strong> Personas (who the users are), scenarios (what they are trying to do) and user flows (the steps they take) help plan a site around real people.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="semantic-html">
+            <h3 id="semantic-html">Semantic HTML</h3>
+            <ul>
+                <li><strong>Landmarks:</strong> HTML5 elements like header, nav, main, section, article, aside and footer label the parts of a page, so screen reader users can jump straight to the part they want.</li>
+                <li><strong>Headings and outline:</strong> Headings should go in order (h1, then h2, then h3) without skipping levels, so the page has a clear outline that works like a table of contents.</li>
+                <li><strong>Metadata:</strong> Set the page language with the lang attribute, give every page a unique title, and write alt text that describes what an image shows or does.</li>
+                <li><strong>ARIA, carefully:</strong> ARIA roles, states and properties can fill gaps in HTML, but used wrong they make things worse. That&rsquo;s why the rule is &ldquo;no ARIA is better than bad ARIA.&rdquo;</li>
+                <li><strong>Accessible forms:</strong> Every field needs a label. Group related fields with fieldset and legend, give clear instructions, and write error messages that explain how to fix the problem.</li>
+                <li><strong>Data tables:</strong> Give tables a caption, use th for header cells, and use scope to show whether a header belongs to a row or a column. Screen readers use these to read each cell with its headers.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="accessible-css">
+            <h3 id="accessible-css">Accessible CSS</h3>
+            <ul>
+                <li><strong>Readable type:</strong> Use relative units like rem so text scales, give lines enough spacing, keep lines from getting too long, and make sure the page still works when zoomed to 200%.</li>
+                <li><strong>Responsive layout:</strong> Use Grid and Flexbox to adapt layouts to any screen, but keep the visual order the same as the order in the code, so keyboard and screen reader users aren&rsquo;t sent jumping around.</li>
+                <li><strong>Focus, skip links and motion:</strong> Show a clear outline on whatever has keyboard focus, add a skip link to jump past the navigation, and turn off animations for people who set &ldquo;reduce motion.&rdquo;</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="mobile-accessibility">
+            <h3 id="mobile-accessibility">Mobile accessibility</h3>
+            <ul>
+                <li><strong>Built for touch:</strong> Make buttons and links big enough to tap, let the site work in both portrait and landscape, allow pinch-to-zoom, and make sure it works with phone screen readers like VoiceOver (iPhone) and TalkBack (Android).</li>
+                <li><strong>Check on a real phone:</strong> Test sites on actual phones, not just a shrunk browser window, to catch tap targets, zoom and orientation problems.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="testing-and-evaluation">
+            <h3 id="testing-and-evaluation">Testing and evaluation</h3>
+            <ul>
+                <li><strong>Easy Checks:</strong> The W3C&rsquo;s Easy Checks are a quick first look: page titles, headings, alt text, color contrast, zooming, and using the page with a keyboard.</li>
+                <li><strong>Automated tools:</strong> Tools like WAVE, Lighthouse and axe find many problems fast, but they can&rsquo;t judge everything, like whether alt text actually makes sense.</li>
+                <li><strong>Test by hand:</strong> Try using the site with only a keyboard, then listen to it with a screen reader. This catches problems no automated tool will find.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="testing-checklist">
+            <h3 id="testing-checklist">A testing checklist</h3>
+            <p>
+                A checker can tell you an image is missing alt text, but it can&rsquo;t tell you whether the alt text
+                you wrote is actually helpful. Use tools to find the obvious problems, then use the site yourself
+                the way different people would.
+            </p>
+            <ol>
+                <li><strong>Validate your code.</strong> Paste your pages into the <a href="https://validator.w3.org/nu/">W3C Nu HTML Checker</a>. Broken HTML can confuse screen readers even when the page looks fine.</li>
+                <li><strong>Scan for accessibility errors.</strong> A tool like <a href="https://wave.webaim.org/">WAVE</a> flags things like weak color contrast, empty links and images with no alt text.</li>
+                <li><strong>Look at the outline.</strong> An HTML outliner shows your page as a list of headings. If a section shows up as &ldquo;untitled,&rdquo; it needs a heading.</li>
+                <li><strong>Put the mouse away.</strong> Press Tab to move through each page. You should always be able to see where you are, and reach every link and button.</li>
+                <li><strong>Listen to it.</strong> Turn on a screen reader, like VoiceOver on a Mac or iPhone or NVDA on Windows, and check that the page makes sense without seeing it.</li>
+                <li><strong>Zoom in and go mobile.</strong> Zoom your browser to 200% and open the site on an actual phone. Nothing should get cut off, overlap or become hard to tap.</li>
+            </ol>
+        </section>
     </main>
+    </div>
 
     <footer>
         <p>Universal Design Final Project</p>

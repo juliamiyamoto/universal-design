@@ -9,6 +9,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header>
         <h1 class="site-title">Everybody In</h1>
         <nav aria-labelledby="nav-heading">
@@ -22,10 +24,50 @@
         </nav>
     </header>
 
-    <main>
-        <h2>What</h2>
-        
+    <div class="page-layout">
+        <nav class="toc" aria-labelledby="toc-heading">
+            <h2 id="toc-heading">On This Page</h2>
+            <ul>
+                <li><a href="#universal-design">Universal Design</a></li>
+                <li><a href="#who-the-users-are">Who the users are</a></li>
+                <li><a href="#web-standards">Web standards</a></li>
+            </ul>
+        </nav>
+
+    <main id="main-content">
+        <h2>What: Understanding universal design</h2>
+        <p class="lede">What is universal design, and who is it for?</p>
+
+        <section aria-labelledby="universal-design">
+            <h3 id="universal-design">Universal Design</h3>
+            <ul>
+                <li><strong>What it is:</strong> Universal design means designing things so that as many people as possible can use them, without needing a special version or an add-on later. The term was coined by architect Ron Mace.</li>
+                <li><strong>The 7 principles:</strong> Universal design is built on seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, and size and space for approach and use.</li>
+                <li><strong>UD vs. accessibility vs. usability:</strong> Accessibility makes sure people with disabilities can use something. Usability makes it easy and pleasant for everyone. Universal design brings both together from the very start of a project.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="who-the-users-are">
+            <h3 id="who-the-users-are">Who the users are</h3>
+            <ul>
+                <li><strong>Everyone is different:</strong> People visit websites at different ages and abilities, on different devices and internet speeds, in different languages, and in very different places, from a quiet desk to a crowded bus.</li>
+                <li><strong>Types of disability:</strong> Disabilities can affect sight (visual), hearing (auditory), movement (motor), thinking and memory (cognitive), and speaking (speech).</li>
+                <li><strong>Not always permanent:</strong> A disability can be permanent (being blind), temporary (a broken arm) or situational (holding a baby in one arm, or a phone screen in bright sun).</li>
+                <li><strong>Assistive technology:</strong> Many people use tools to get around the web: screen readers read pages out loud, magnifiers enlarge the screen, switch devices replace a mouse, voice control lets people speak commands, and captions turn audio into text.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="web-standards">
+            <h3 id="web-standards">Web standards</h3>
+            <ul>
+                <li><strong>Who sets the rules:</strong> The W3C (World Wide Web Consortium) creates the standards the web runs on. Its Web Accessibility Initiative (WAI) writes the guidelines for making the web accessible.</li>
+                <li><strong>WCAG and POUR:</strong> The Web Content Accessibility Guidelines (WCAG) say content must be Perceivable, Operable, Understandable and Robust. Each rule has a level: A is the minimum, AA is the usual legal target, and AAA is the highest.</li>
+                <li><strong>Keep the layers separate:</strong> HTML handles structure, CSS handles how it looks, and JavaScript handles behavior. Keeping them separate means a page still works when one layer fails or is changed by the user.</li>
+                <li><strong>WAI-ARIA:</strong> ARIA is a set of extra HTML attributes that tell assistive technology what custom widgets are and what they are doing, like whether a menu is open. Use it only when plain HTML can&rsquo;t do the job.</li>
+            </ul>
+        </section>
     </main>
+    </div>
 
     <footer>
         <p>Universal Design Final Project</p>
