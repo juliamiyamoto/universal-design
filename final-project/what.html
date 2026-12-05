@@ -42,9 +42,20 @@
             <h3 id="universal-design">Universal Design</h3>
             <ul>
                 <li><strong>What it is:</strong> Universal design means designing things so that as many people as possible can use them, without needing a special version or an add-on later. The term was coined by architect Ron Mace.</li>
-                <li><strong>The 7 principles:</strong> Universal design is built on seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, and size and space for approach and use.</li>
                 <li><strong>UD vs. accessibility vs. usability:</strong> Accessibility makes sure people with disabilities can use something. Usability makes it easy and pleasant for everyone. Universal design brings both together from the very start of a project.</li>
             </ul>
+
+            <h4 id="seven-principles">The 7 principles</h4>
+            <p>Universal design is built on seven principles. Here is what each one looks like on a website:</p>
+            <ol class="principles" aria-labelledby="seven-principles">
+                <li><strong>Equitable use.</strong> Everyone gets the same site. No separate &ldquo;accessible version&rdquo; hidden off to the side.</li>
+                <li><strong>Flexibility in use.</strong> The site works with a mouse, keyboard, touchscreen or voice, whichever the person prefers.</li>
+                <li><strong>Simple and intuitive use.</strong> Clear labels and predictable navigation, so nobody has to guess what happens next.</li>
+                <li><strong>Perceptible information.</strong> Information comes in more than one form: alt text for images, captions for video, and strong color contrast.</li>
+                <li><strong>Tolerance for error.</strong> Mistakes are easy to undo, and error messages explain how to fix the problem.</li>
+                <li><strong>Low physical effort.</strong> Big tap targets, few steps, and no need for precise dragging or long scrolling.</li>
+                <li><strong>Size and space for approach and use.</strong> Layouts work on any screen size and at any zoom level.</li>
+            </ol>
         </section>
 
         <section aria-labelledby="who-the-users-are">
@@ -61,10 +72,30 @@
             <h3 id="web-standards">Web standards</h3>
             <ul>
                 <li><strong>Who sets the rules:</strong> The W3C (World Wide Web Consortium) creates the standards the web runs on. Its Web Accessibility Initiative (WAI) writes the guidelines for making the web accessible.</li>
-                <li><strong>WCAG and POUR:</strong> The Web Content Accessibility Guidelines (WCAG) say content must be Perceivable, Operable, Understandable and Robust. Each rule has a level: A is the minimum, AA is the usual legal target, and AAA is the highest.</li>
+                <li><strong>WCAG levels:</strong> The Web Content Accessibility Guidelines (WCAG) give each rule a level: A is the minimum, AA is the usual legal target, and AAA is the highest.</li>
                 <li><strong>Keep the layers separate:</strong> HTML handles structure, CSS handles how it looks, and JavaScript handles behavior. Keeping them separate means a page still works when one layer fails or is changed by the user.</li>
                 <li><strong>WAI-ARIA:</strong> ARIA is a set of extra HTML attributes that tell assistive technology what custom widgets are and what they are doing, like whether a menu is open. Use it only when plain HTML can&rsquo;t do the job.</li>
             </ul>
+
+            <h4 id="pour">POUR: the four WCAG principles</h4>
+            <dl class="pour" aria-labelledby="pour">
+                <div>
+                    <dt><span aria-hidden="true">P</span> Perceivable</dt>
+                    <dd>People can take in the content with at least one of their senses. Example: alt text on images.</dd>
+                </div>
+                <div>
+                    <dt><span aria-hidden="true">O</span> Operable</dt>
+                    <dd>People can use every control, whatever device they use. Example: everything works with a keyboard.</dd>
+                </div>
+                <div>
+                    <dt><span aria-hidden="true">U</span> Understandable</dt>
+                    <dd>The content and controls make sense and behave as expected. Example: clear form labels.</dd>
+                </div>
+                <div>
+                    <dt><span aria-hidden="true">R</span> Robust</dt>
+                    <dd>The code works with today&rsquo;s browsers and assistive technology, and with tomorrow&rsquo;s. Example: valid HTML.</dd>
+                </div>
+            </dl>
         </section>
     </main>
     </div>

@@ -63,6 +63,25 @@
                 <li><strong>Accessible forms:</strong> Every field needs a label. Group related fields with fieldset and legend, give clear instructions, and write error messages that explain how to fix the problem.</li>
                 <li><strong>Data tables:</strong> Give tables a caption, use th for header cells, and use scope to show whether a header belongs to a row or a column. Screen readers use these to read each cell with its headers.</li>
             </ul>
+
+            <h4 id="code-buttons">In code: a button that works for everyone</h4>
+            <p>Both of these look the same on screen. Only one works with a keyboard and a screen reader.</p>
+            <div class="code-compare">
+                <figure>
+                    <figcaption><span class="tag tag-bad">Avoid</span> A div pretending to be a button</figcaption>
+                    <pre tabindex="0" aria-label="Code example: div button"><code>&lt;div class="btn" onclick="send()"&gt;
+  Send
+&lt;/div&gt;</code></pre>
+                    <p>It can&rsquo;t get keyboard focus, and a screen reader doesn&rsquo;t announce it as a button.</p>
+                </figure>
+                <figure>
+                    <figcaption><span class="tag tag-good">Use</span> A real button</figcaption>
+                    <pre tabindex="0" aria-label="Code example: button element"><code>&lt;button type="button" onclick="send()"&gt;
+  Send
+&lt;/button&gt;</code></pre>
+                    <p>You get focus, Enter and Space support, and the right role, with no extra code.</p>
+                </figure>
+            </div>
         </section>
 
         <section aria-labelledby="accessible-css">
@@ -86,7 +105,7 @@
             <h3 id="testing-and-evaluation">Testing and evaluation</h3>
             <ul>
                 <li><strong>Easy Checks:</strong> The W3C&rsquo;s Easy Checks are a quick first look: page titles, headings, alt text, color contrast, zooming, and using the page with a keyboard.</li>
-                <li><strong>Automated tools:</strong> Tools like WAVE, Lighthouse and axe find many problems fast, but they can&rsquo;t judge everything, like whether alt text actually makes sense.</li>
+                <li><strong>Automated tools:</strong> Tools like WAVE, Silktide, Lighthouse and axe find many problems fast, but they can&rsquo;t judge everything, like whether alt text actually makes sense.</li>
                 <li><strong>Test by hand:</strong> Try using the site with only a keyboard, then listen to it with a screen reader. This catches problems no automated tool will find.</li>
             </ul>
         </section>
@@ -101,9 +120,10 @@
             <ol>
                 <li><strong>Validate your code.</strong> Paste your pages into the <a href="https://validator.w3.org/nu/">W3C Nu HTML Checker</a>. Broken HTML can confuse screen readers even when the page looks fine.</li>
                 <li><strong>Scan for accessibility errors.</strong> A tool like <a href="https://wave.webaim.org/">WAVE</a> flags things like weak color contrast, empty links and images with no alt text.</li>
+                <li><strong>Check it with Silktide.</strong> Run your pages through <a href="https://silktide.com/">Silktide</a>&rsquo;s accessibility checker for a second opinion. It can also simulate things like color blindness and screen reader use.</li>
                 <li><strong>Look at the outline.</strong> An HTML outliner shows your page as a list of headings. If a section shows up as &ldquo;untitled,&rdquo; it needs a heading.</li>
-                <li><strong>Put the mouse away.</strong> Press Tab to move through each page. You should always be able to see where you are, and reach every link and button.</li>
-                <li><strong>Listen to it.</strong> Turn on a screen reader, like VoiceOver on a Mac or iPhone or NVDA on Windows, and check that the page makes sense without seeing it.</li>
+                <li><strong>Put the mouse away.</strong> Press Tab to move forward and Shift + Tab to move back. You should always be able to see where you are, and reach every link and button.</li>
+                <li><strong>Listen to it.</strong> Turn on a screen reader, like VoiceOver on a Mac (Cmd + F5) or iPhone, or NVDA on Windows, and check that the page makes sense without seeing it.</li>
                 <li><strong>Zoom in and go mobile.</strong> Zoom your browser to 200% and open the site on an actual phone. Nothing should get cut off, overlap or become hard to tap.</li>
             </ol>
         </section>

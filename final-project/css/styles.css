@@ -92,8 +92,9 @@ main {
 
 main h2 {
     font-family: "Bricolage Grotesque", sans-serif;
-    font-size: 2.5rem;
-    line-height: 1.1;
+    font-size: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+    line-height: 1.05;
+    margin: 0.5rem 0 1rem;
 }
 
 
@@ -111,18 +112,31 @@ main h2 {
 
 
 .lede {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
+    line-height: 1.45;
     font-style: italic;
+    margin-top: 0;
 }
 
 main section {
-    margin-top: 2rem;
+    margin-top: 3rem;
 }
 
 main h3 {
     font-family: "Bricolage Grotesque", sans-serif;
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 6px solid var(--lime);
+    display: inline-block;
+}
+
+main h4 {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 2rem 0 0.5rem;
 }
 
 main li + li {
@@ -173,7 +187,9 @@ main li + li {
 
 .toc h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
 .toc ul {
@@ -187,6 +203,8 @@ main li + li {
     display: block;
     padding: 0.4rem 0;          
     color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.4;
 }
 
 .toc a:hover,
@@ -220,4 +238,197 @@ html {
     html {
         scroll-behavior: auto;
     }
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+    font-size: 1rem;
+}
+
+
+/* ---------- What: 7 principles ---------- */
+
+.principles {
+    list-style: none;
+    counter-reset: principle;
+    padding: 0;
+}
+
+main .principles li {
+    counter-increment: principle;
+    position: relative;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem 0.75rem 4rem;
+    background: #fff;
+    border-left: 6px solid var(--lime);
+    border-radius: 0 8px 8px 0;
+}
+
+.principles li::before {
+    content: counter(principle);
+    position: absolute;
+    left: 1rem;
+    top: 0.6rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--lime);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.25rem;
+}
+
+
+/* ---------- What: POUR definition list ---------- */
+
+.pour {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0 0;
+}
+
+@media (min-width: 600px) {
+    .pour {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.pour div {
+    padding: 1rem;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+}
+
+.pour dt {
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pour dt span {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 4px;
+    background: var(--lime);
+    font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.pour dd {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+}
+
+
+/* ---------- Why: myth dropdowns ---------- */
+
+details {
+    margin-top: 0.75rem;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+}
+
+summary {
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    font-weight: 700;
+}
+
+details[open] summary {
+    background: var(--lime);
+    border-radius: 6px 6px 0 0;
+}
+
+details p {
+    margin: 0;
+    padding: 0.75rem 1rem 1rem;
+}
+
+
+/* ---------- How: code examples ---------- */
+
+pre {
+    margin: 0.75rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+pre:focus-visible {
+    outline-color: var(--lime);
+    box-shadow: 0 0 0 6px var(--ink);
+}
+
+code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.code-compare {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 700px) {
+    .code-compare {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.code-compare figure {
+    margin: 0;
+}
+
+.code-compare figcaption {
+    font-weight: 700;
+}
+
+.code-compare p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tag-bad {
+    background: #8A1C1C;
+    color: #fff;
+}
+
+.tag-good {
+    background: var(--lime);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+}
+
+
+/* Let wide code blocks scroll inside their box instead of stretching the page */
+.page-layout {
+    align-content: start;
+}
+
+.page-layout > * {
+    min-width: 0;
 }
